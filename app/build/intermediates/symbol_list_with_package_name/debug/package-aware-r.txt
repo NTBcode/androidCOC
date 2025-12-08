@@ -3204,6 +3204,7 @@ id callMeasure
 id cancel_button
 id carryVelocity
 id cbEnableWall
+id cbLoopAttack
 id cbResourceFilter
 id cbWallUpgrade
 id center

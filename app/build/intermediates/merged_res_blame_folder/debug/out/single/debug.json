@@ -4,6 +4,10 @@
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\drawable\\ic_notification.xml"
     },
     {
+        "merged": "com.cocauto.app-merged_res-32:/layout_layout_settings_dialog.xml.flat",
+        "source": "com.cocauto.app-main-34:/layout/layout_settings_dialog.xml"
+    },
+    {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\drawable_ic_launcher_foreground.xml.flat",
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\drawable\\ic_launcher_foreground.xml"
     },
@@ -38,10 +42,6 @@
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\drawable_ic_launcher_background.xml.flat",
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\drawable\\ic_launcher_background.xml"
-    },
-    {
-        "merged": "com.cocauto.app-merged_res-32:/layout_activity_main.xml.flat",
-        "source": "com.cocauto.app-main-34:/layout/activity_main.xml"
     },
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\mipmap-xhdpi_ic_launcher.webp.flat",

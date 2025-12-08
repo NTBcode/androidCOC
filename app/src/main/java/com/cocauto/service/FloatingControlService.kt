@@ -44,12 +44,10 @@ class FloatingControlService : Service() {
     private val permissionReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent?.action == ACTION_PERMISSION_GRANTED) {
-                addLog("✅ Đã cấp quyền.")
+                addLog("✅ Đã cấp quyền")
                 serviceScope.launch {
                     delay(1000)
-                    val res = CoordinateManager.getGameResolution(this@FloatingControlService)
-                    addLog("✅ Sẵn sàng! (${res.x}x${res.y})")
-                    showCoordinateSummary()
+                    showInitialStatus()
                     isExpanded = true
                     floatingView?.findViewById<View>(R.id.expandedLayout)?.visibility = View.VISIBLE
                 }
@@ -78,7 +76,6 @@ class FloatingControlService : Service() {
         try {
             floatingView = LayoutInflater.from(this).inflate(R.layout.layout_floating_control, null)
 
-            // 1. Cấu hình WindowManager (ABSOLUTE COORDINATES)
             val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
             } else {
@@ -91,12 +88,12 @@ class FloatingControlService : Service() {
                 type,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                         WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-                        WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, // QUAN TRỌNG
+                        WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                 PixelFormat.TRANSLUCENT
             ).apply {
                 gravity = Gravity.TOP or Gravity.START
                 x = 0
-                y = 100 // Vị trí khởi đầu (Absolute pixels)
+                y = 100
             }
 
             setupUI()
@@ -112,6 +109,7 @@ class FloatingControlService : Service() {
         val v = floatingView ?: return
         val exp = v.findViewById<View>(R.id.expandedLayout)
         tvLog = v.findViewById(R.id.tvLog)
+
         v.findViewById<View>(R.id.btnToggle).setOnClickListener {
             if (ScreenCaptureService.getInstance() == null) {
                 addLog("⚠️ Xin quyền màn hình...")
@@ -119,39 +117,70 @@ class FloatingControlService : Service() {
             } else {
                 isExpanded = !isExpanded
                 exp.visibility = if (isExpanded) View.VISIBLE else View.GONE
-                if(isExpanded) showCoordinateSummary()
+                if(isExpanded) showInitialStatus()
             }
         }
-        v.findViewById<View>(R.id.btnHide)?.setOnClickListener { isExpanded=false; exp.visibility=View.GONE }
-        v.findViewById<Button>(R.id.btnPlayPause)?.setOnClickListener { if(isBotRunning) stopBotProcess() else startBotReal() }
-        v.findViewById<Button>(R.id.btnConfigPos)?.setOnClickListener { showPositionConfigDialog() }
-        v.findViewById<Button>(R.id.btnSettings)?.setOnClickListener { showSettingsDialog() }
+
+        v.findViewById<View>(R.id.btnHide)?.setOnClickListener {
+            isExpanded=false
+            exp.visibility=View.GONE
+        }
+
+        v.findViewById<Button>(R.id.btnPlayPause)?.setOnClickListener {
+            if(isBotRunning) stopBotProcess() else startBotReal()
+        }
+
+        v.findViewById<Button>(R.id.btnConfigPos)?.setOnClickListener {
+            showPositionConfigDialog()
+        }
+
+        v.findViewById<Button>(R.id.btnSettings)?.setOnClickListener {
+            showSettingsDialog()
+        }
 
         v.findViewById<Button>(R.id.btnRecord)?.setOnClickListener {
             floatingView?.visibility = View.GONE
-            // Explicitly typed lambda to fix Type Mismatch error
             recordingController.startRecording { path: String?, count: Int ->
                 floatingView?.visibility = View.VISIBLE
                 if (path != null) {
                     AutoService.getInstance()?.updateAttackScripts(listOf(path))
                     val fileName = File(path).name
                     v.findViewById<TextView>(R.id.tvScriptName)?.text = fileName
-                    addLog("🎥 Đã ghi: $count thao tác")
-                    addLog("✅ Đã lưu: $fileName")
+                    addLog("🎥 Ghi: $count thao tác")
+                    addLog("✅ Lưu: $fileName")
                 } else {
-                    addLog("⚠️ Đã hủy hoặc lỗi ghi hình.")
+                    addLog("⚠️ Đã hủy")
                 }
             }
         }
 
-        v.findViewById<Button>(R.id.btnSelectScript)?.setOnClickListener { showScriptSelectionDialog() }
-        v.findViewById<Button>(R.id.btnTestAttack)?.setOnClickListener { testSelectedAttackScript() }
+        v.findViewById<Button>(R.id.btnSelectScript)?.setOnClickListener {
+            showScriptSelectionDialog()
+        }
+
+        v.findViewById<Button>(R.id.btnTestAttack)?.setOnClickListener {
+            testSelectedAttackScript()
+        }
     }
 
-    private fun showCoordinateSummary() {
-        val lines = CoordinateManager.logAllSavedCoordinates(this).split("\n")
-        lines.forEach {
-            if(it.isNotBlank()) addLog(it)
+    /**
+     * ⭐ HIỂN THỊ TRẠNG THÁI BAN ĐẦU
+     * - Chỉ in ra độ phân giải
+     * - In ra "Đã set mặc định theo 2400x1080"
+     * - Nếu khác 2400x1080 thì cảnh báo cần tự gán lại
+     */
+    private fun showInitialStatus() {
+        val res = CoordinateManager.getGameResolution(this)
+
+        // 1. In ra độ phân giải đã lấy được
+        addLog("📱 Độ phân giải: ${res.x}x${res.y}")
+
+        // 2. Thông báo đã set mặc định
+        addLog("✅ Đã set mặc định theo 2400x1080")
+
+        // 3. Kiểm tra nếu khác 2400x1080 thì cảnh báo
+        if (res.x != 2400 || res.y != 1080) {
+            addLog("⚠️ Cần tự gán lại các nút cho ${res.x}x${res.y}")
         }
     }
 
@@ -174,45 +203,101 @@ class FloatingControlService : Service() {
         isBotRunning = false
         floatingView?.findViewById<Button>(R.id.btnPlayPause)?.text="▶"
         floatingView?.findViewById<Button>(R.id.btnPlayPause)?.backgroundTintList=ColorStateList.valueOf(Color.parseColor("#4CAF50"))
-        addLog("⏹️ Đã dừng.")
+        addLog("⏹️ Đã dừng")
     }
 
     private fun showPositionConfigDialog() {
         floatingView?.visibility = View.GONE
-        
-        val opts = arrayOf("1. Nút Tấn công", "2. Nút Tìm trận", "3. Nút Xác nhận tấn công", "4. Nút Next", "5. Nút End Battle", "6. Nút OK", "7. Nút Về nhà", "8. Nút Upgrade Menu", "9. Nút Wall (Vàng)", "10. Nút Wall (Dầu)", "11. Confirm Wall")
-        val keys = arrayOf(CoordinateManager.KEY_BTN_ATTACK, CoordinateManager.KEY_BTN_FIND_MATCH, CoordinateManager.KEY_BTN_DEPLOY_ATTACK, CoordinateManager.KEY_BTN_NEXT, CoordinateManager.KEY_BTN_END_BATTLE, CoordinateManager.KEY_BTN_OK_RESULT, CoordinateManager.KEY_BTN_RETURN_HOME, CoordinateManager.KEY_BTN_UPGRADE_MENU, CoordinateManager.KEY_BTN_UPGRADE_WALL_GOLD, CoordinateManager.KEY_BTN_UPGRADE_WALL_ELIXIR, CoordinateManager.KEY_BTN_CONFIRM_WALL_UPGRADE)
-        
+
+        val opts = arrayOf(
+            "1. Nút Tấn công",
+            "2. Nút Tìm trận",
+            "3. Nút Xác nhận tấn công",
+            "4. Nút Next",
+            "5. Nút End Battle",
+            "6. Nút OK",
+            "7. Nút Về nhà",
+            "8. Nút Upgrade Menu",
+            "9. Nút Wall (Vàng)",
+            "10. Nút Wall (Dầu)",
+            "11. Confirm Wall",
+            "🔄 RESET TẤT CẢ VỀ MẶC ĐỊNH"
+        )
+
+        val keys = arrayOf(
+            CoordinateManager.KEY_BTN_ATTACK,
+            CoordinateManager.KEY_BTN_FIND_MATCH,
+            CoordinateManager.KEY_BTN_DEPLOY_ATTACK,
+            CoordinateManager.KEY_BTN_NEXT,
+            CoordinateManager.KEY_BTN_END_BATTLE,
+            CoordinateManager.KEY_BTN_OK_RESULT,
+            CoordinateManager.KEY_BTN_RETURN_HOME,
+            CoordinateManager.KEY_BTN_UPGRADE_MENU,
+            CoordinateManager.KEY_BTN_UPGRADE_WALL_GOLD,
+            CoordinateManager.KEY_BTN_UPGRADE_WALL_ELIXIR,
+            CoordinateManager.KEY_BTN_CONFIRM_WALL_UPGRADE
+        )
+
         val d = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("Chọn nút")
             .setItems(opts) { _, i ->
+                if (i == opts.size - 1) {
+                    showResetConfirmDialog()
+                    return@setItems
+                }
+
                 try {
-                    // Gọi showTarget với callback onError
                     targetController.showTarget(
-                        keys[i], 
-                        opts[i], 
-                        onSaved = { 
-                            // Success callback
+                        keys[i],
+                        opts[i],
+                        onSaved = {
                             floatingView?.visibility = View.VISIBLE
-                            showCoordinateSummary() 
+                            addLog("✅ Đã lưu: ${opts[i]}")
                         },
                         onError = {
-                            // Error callback - KHÔI PHỤC MENU
-                            Timber.e("Target overlay failed, restoring menu")
+                            Timber.e("Target overlay failed")
                             floatingView?.visibility = View.VISIBLE
-                            Toast.makeText(this, "Không thể hiển thị Target Overlay", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this, "Lỗi hiển thị target", Toast.LENGTH_SHORT).show()
                         }
                     )
                 } catch (e: Exception) {
-                    Timber.e(e, "Lỗi khi gọi showTarget")
+                    Timber.e(e, "Lỗi showTarget")
                     floatingView?.visibility = View.VISIBLE
                     Toast.makeText(this, "Lỗi: ${e.message}", Toast.LENGTH_SHORT).show()
                 }
             }
             .setOnCancelListener { floatingView?.visibility = View.VISIBLE }
             .create()
-            
-        if (Build.VERSION.SDK_INT >= 26) d.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY) else d.window?.setType(WindowManager.LayoutParams.TYPE_SYSTEM_ALERT)
+
+        if (Build.VERSION.SDK_INT >= 26) {
+            d.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)
+        } else {
+            d.window?.setType(WindowManager.LayoutParams.TYPE_SYSTEM_ALERT)
+        }
+        d.show()
+    }
+
+    private fun showResetConfirmDialog() {
+        val d = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("⚠️ Xác nhận Reset")
+            .setMessage("Reset TẤT CẢ về 2400x1080?\n\nTọa độ tự config sẽ bị XÓA!")
+            .setPositiveButton("Reset") { _, _ ->
+                CoordinateManager.resetAllToDefault(this)
+                Toast.makeText(this, "✅ Đã reset!", Toast.LENGTH_SHORT).show()
+                floatingView?.visibility = View.VISIBLE
+                addLog("✅ Đã reset về mặc định")
+            }
+            .setNegativeButton("Hủy") { _, _ ->
+                floatingView?.visibility = View.VISIBLE
+            }
+            .setOnCancelListener { floatingView?.visibility = View.VISIBLE }
+            .create()
+
+        if (Build.VERSION.SDK_INT >= 26) {
+            d.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)
+        } else {
+            d.window?.setType(WindowManager.LayoutParams.TYPE_SYSTEM_ALERT)
+        }
         d.show()
     }
 
@@ -233,20 +318,23 @@ class FloatingControlService : Service() {
             .setItems(fileNames) { _, which ->
                 AutoService.getInstance()?.updateAttackScripts(listOf(filePaths[which]))
                 floatingView?.findViewById<TextView>(R.id.tvScriptName)?.text = fileNames[which]
-                addLog("📂 Đã chọn: ${fileNames[which]}")
+                addLog("📂 Chọn: ${fileNames[which]}")
                 floatingView?.visibility = View.VISIBLE
             }
             .setOnCancelListener { floatingView?.visibility = View.VISIBLE }
             .create()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) dialog.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)
-        else dialog.window?.setType(WindowManager.LayoutParams.TYPE_SYSTEM_ALERT)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            dialog.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)
+        } else {
+            dialog.window?.setType(WindowManager.LayoutParams.TYPE_SYSTEM_ALERT)
+        }
         dialog.show()
     }
 
     private fun testSelectedAttackScript() {
         val scriptName = floatingView?.findViewById<TextView>(R.id.tvScriptName)?.text?.toString()
         if (scriptName.isNullOrEmpty() || scriptName == "Chưa chọn kịch bản") {
-            Toast.makeText(this, "⚠️ Hãy chọn kịch bản trước!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "⚠️ Chọn kịch bản trước!", Toast.LENGTH_SHORT).show()
             return
         }
         val dir = File(filesDir, "attack_recordings")
@@ -271,6 +359,7 @@ class FloatingControlService : Service() {
         val etUpElixir = dialogView.findViewById<EditText>(R.id.etUpgradeElixir)
         val etMatches = dialogView.findViewById<EditText>(R.id.etMatches)
         val cbWall = dialogView.findViewById<CheckBox>(R.id.cbEnableWall)
+        val cbLoopAttack = dialogView.findViewById<CheckBox>(R.id.cbLoopAttack)
 
         etApiKey.setText(current.apiKey)
         etGold.setText(current.goldThreshold.toString())
@@ -280,6 +369,7 @@ class FloatingControlService : Service() {
         etUpElixir.setText(current.upgradeElixir.toString())
         etMatches.setText(current.matchesBeforeUpgrade.toString())
         cbWall.isChecked = current.enableWall
+        cbLoopAttack.isChecked = current.enableLoopAttack
 
         val dialog = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setView(dialogView)
@@ -302,10 +392,11 @@ class FloatingControlService : Service() {
                 etUpElixir.text.toString().toIntOrNull() ?: 0,
                 etDuration.text.toString().toIntOrNull() ?: 60,
                 etMatches.text.toString().toIntOrNull() ?: 3,
-                cbWall.isChecked
+                cbWall.isChecked,
+                cbLoopAttack.isChecked
             )
             AutoService.getInstance()?.reloadSettings()
-            addLog("💾 Đã lưu cấu hình!")
+            addLog("💾 Đã lưu cấu hình")
             dialog.dismiss()
             floatingView?.visibility = View.VISIBLE
         }
@@ -316,15 +407,12 @@ class FloatingControlService : Service() {
         }
 
         dialog.show()
-
-        val displayMetrics = resources.displayMetrics
-        val height = (displayMetrics.heightPixels * 0.7).toInt()
-        dialog.window?.setLayout(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT)
     }
 
     private fun addLog(msg: String) {
         serviceScope.launch {
-            logLines.add(msg); if(logLines.size>20) logLines.removeAt(0)
+            logLines.add(msg)
+            if(logLines.size>20) logLines.removeAt(0)
             tvLog?.text=logLines.joinToString("\n")
         }
     }
@@ -344,10 +432,25 @@ class FloatingControlService : Service() {
     }
 
     private fun createNotification(): Notification {
-        val id="float_svc"; if(Build.VERSION.SDK_INT>=26) getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel(id,"Bot",NotificationManager.IMPORTANCE_LOW))
-        return NotificationCompat.Builder(this,id).setContentTitle("COC Bot").setSmallIcon(R.mipmap.ic_launcher).build()
+        val id="float_svc"
+        if(Build.VERSION.SDK_INT>=26) {
+            getSystemService(NotificationManager::class.java).createNotificationChannel(
+                NotificationChannel(id,"Bot",NotificationManager.IMPORTANCE_LOW)
+            )
+        }
+        return NotificationCompat.Builder(this,id)
+            .setContentTitle("COC Bot")
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .build()
     }
 
-    override fun onDestroy() { super.onDestroy(); unregisterReceiver(permissionReceiver); if(floatingView!=null) windowManager?.removeView(floatingView); targetController.removeTarget(); serviceScope.cancel() }
+    override fun onDestroy() {
+        super.onDestroy()
+        unregisterReceiver(permissionReceiver)
+        if(floatingView!=null) windowManager?.removeView(floatingView)
+        targetController.removeTarget()
+        serviceScope.cancel()
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 }

@@ -23,6 +23,7 @@ id btnStopService
 id btnTestAttack
 id btnToggle
 id cbEnableWall
+id cbLoopAttack
 id cbResourceFilter
 id cbWallUpgrade
 id etApiKey

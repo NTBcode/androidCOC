@@ -31,6 +31,9 @@ public final class LayoutSettingsDialogBinding implements ViewBinding {
   public final CheckBox cbEnableWall;
 
   @NonNull
+  public final CheckBox cbLoopAttack;
+
+  @NonNull
   public final EditText etApiKey;
 
   @NonNull
@@ -52,14 +55,16 @@ public final class LayoutSettingsDialogBinding implements ViewBinding {
   public final EditText etUpgradeGold;
 
   private LayoutSettingsDialogBinding(@NonNull LinearLayout rootView, @NonNull Button btnCancel,
-      @NonNull Button btnSave, @NonNull CheckBox cbEnableWall, @NonNull EditText etApiKey,
-      @NonNull EditText etAttackDuration, @NonNull EditText etElixirThreshold,
-      @NonNull EditText etGoldThreshold, @NonNull EditText etMatches,
-      @NonNull EditText etUpgradeElixir, @NonNull EditText etUpgradeGold) {
+      @NonNull Button btnSave, @NonNull CheckBox cbEnableWall, @NonNull CheckBox cbLoopAttack,
+      @NonNull EditText etApiKey, @NonNull EditText etAttackDuration,
+      @NonNull EditText etElixirThreshold, @NonNull EditText etGoldThreshold,
+      @NonNull EditText etMatches, @NonNull EditText etUpgradeElixir,
+      @NonNull EditText etUpgradeGold) {
     this.rootView = rootView;
     this.btnCancel = btnCancel;
     this.btnSave = btnSave;
     this.cbEnableWall = cbEnableWall;
+    this.cbLoopAttack = cbLoopAttack;
     this.etApiKey = etApiKey;
     this.etAttackDuration = etAttackDuration;
     this.etElixirThreshold = etElixirThreshold;
@@ -114,6 +119,12 @@ public final class LayoutSettingsDialogBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.cbLoopAttack;
+      CheckBox cbLoopAttack = ViewBindings.findChildViewById(rootView, id);
+      if (cbLoopAttack == null) {
+        break missingId;
+      }
+
       id = R.id.etApiKey;
       EditText etApiKey = ViewBindings.findChildViewById(rootView, id);
       if (etApiKey == null) {
@@ -157,8 +168,8 @@ public final class LayoutSettingsDialogBinding implements ViewBinding {
       }
 
       return new LayoutSettingsDialogBinding((LinearLayout) rootView, btnCancel, btnSave,
-          cbEnableWall, etApiKey, etAttackDuration, etElixirThreshold, etGoldThreshold, etMatches,
-          etUpgradeElixir, etUpgradeGold);
+          cbEnableWall, cbLoopAttack, etApiKey, etAttackDuration, etElixirThreshold,
+          etGoldThreshold, etMatches, etUpgradeElixir, etUpgradeGold);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

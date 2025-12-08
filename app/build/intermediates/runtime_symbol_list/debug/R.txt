@@ -3203,6 +3203,7 @@ int id callMeasure 0x7f080077
 int id cancel_button 0x7f080078
 int id carryVelocity 0x7f080079
 int id cbEnableWall 0x7f08007a
+int id cbLoopAttack 0x7f080217
 int id cbResourceFilter 0x7f08007b
 int id cbWallUpgrade 0x7f08007c
 int id center 0x7f08007d

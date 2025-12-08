@@ -27,6 +27,7 @@ class AutoService : AccessibilityService() {
     private var savedMatchesBeforeUpgrade = 3
     private var savedEnableWallUpgrade = true
     private var savedEnableResourceFilter = true
+    private var savedEnableLoopAttack = true // MỚI
     private var savedAttackScripts: List<String> = emptyList()
 
     companion object {
@@ -78,7 +79,7 @@ class AutoService : AccessibilityService() {
             try {
                 gameLogic?.mainLoop(getScreenshot)
             } catch (e: CancellationException) {
-                currentLogCallback?.invoke("⏹️ Đã dừng.")
+                currentLogCallback?.invoke("⏹️ Đã dừng")
             } catch (e: Exception) {
                 Timber.e(e, "Bot error")
                 currentLogCallback?.invoke("❌ Lỗi: ${e.message}")
@@ -88,7 +89,6 @@ class AutoService : AccessibilityService() {
     }
 
     fun stopBot(onLog: (String) -> Unit) {
-        // Tắt cả 2 cờ để dừng mọi thứ
         gameLogic?.isRunning = false
         gameLogic?.isTesting = false
 
@@ -98,7 +98,6 @@ class AutoService : AccessibilityService() {
 
     fun testAttackScript(scriptPath: String, onLog: (String) -> Unit) {
         ensureGameLogicCreated()
-        // Đảm bảo cập nhật settings (screen size, etc) trước khi test
         applySavedSettingsToLogic()
 
         serviceScope.launch {
@@ -109,9 +108,15 @@ class AutoService : AccessibilityService() {
 
     fun updateSettings(
         apiKey: String,
-        goldThreshold: Int, elixirThreshold: Int, attackDuration: Int,
-        upgradeGoldTrigger: Int, upgradeElixirTrigger: Int, matchesBeforeUpgrade: Int,
-        enableWallUpgrade: Boolean, enableResourceFilter: Boolean
+        goldThreshold: Int,
+        elixirThreshold: Int,
+        attackDuration: Int,
+        upgradeGoldTrigger: Int,
+        upgradeElixirTrigger: Int,
+        matchesBeforeUpgrade: Int,
+        enableWallUpgrade: Boolean,
+        enableResourceFilter: Boolean,
+        enableLoopAttack: Boolean // MỚI
     ) {
         this.savedApiKey = apiKey
         this.savedGoldThreshold = goldThreshold
@@ -122,6 +127,7 @@ class AutoService : AccessibilityService() {
         this.savedMatchesBeforeUpgrade = matchesBeforeUpgrade
         this.savedEnableWallUpgrade = enableWallUpgrade
         this.savedEnableResourceFilter = enableResourceFilter
+        this.savedEnableLoopAttack = enableLoopAttack
 
         if (gameLogic != null) applySavedSettingsToLogic()
     }
@@ -129,8 +135,16 @@ class AutoService : AccessibilityService() {
     fun reloadSettings() {
         val s = SettingsManager.loadSettings(this)
         updateSettings(
-            s.apiKey, s.goldThreshold, s.elixirThreshold, s.attackDuration,
-            s.upgradeGold, s.upgradeElixir, s.matchesBeforeUpgrade, s.enableWall, true
+            s.apiKey,
+            s.goldThreshold,
+            s.elixirThreshold,
+            s.attackDuration,
+            s.upgradeGold,
+            s.upgradeElixir,
+            s.matchesBeforeUpgrade,
+            s.enableWall,
+            true,
+            s.enableLoopAttack // MỚI
         )
     }
 
@@ -158,6 +172,7 @@ class AutoService : AccessibilityService() {
             matchesBeforeUpgrade = savedMatchesBeforeUpgrade
             enableWallUpgrade = savedEnableWallUpgrade
             enableResourceFilter = savedEnableResourceFilter
+            enableLoopAttack = savedEnableLoopAttack // MỚI
             setAttackScripts(savedAttackScripts)
         }
     }
@@ -173,13 +188,10 @@ class AutoService : AccessibilityService() {
         Timber.d("AutoService destroyed")
     }
 
-    // Thêm hàm này vào trong class AutoService để MainActivity có thể gọi
     fun stopScript() {
         gameLogic?.isRunning = false
         gameLogic?.isTesting = false
-        botJob?.cancel() // Hủy các coroutine đang chạy (farm, attack)
-
-        // Nếu cần thiết, có thể reset lại các biến khác
-        Timber.d("Bot đã được dừng thủ công từ nút Dừng.")
+        botJob?.cancel()
+        Timber.d("Bot đã được dừng thủ công")
     }
 }

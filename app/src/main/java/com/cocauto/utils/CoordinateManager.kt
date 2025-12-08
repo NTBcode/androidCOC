@@ -26,9 +26,92 @@ object CoordinateManager {
 
     private const val KEY_GAME_WIDTH = "game_width"
     private const val KEY_GAME_HEIGHT = "game_height"
+    private const val KEY_DEFAULTS_INITIALIZED = "defaults_initialized"
+
+    // TỌA ĐỘ MẶC ĐỊNH (Từ log của bạn)
+    private val DEFAULT_COORDINATES = mapOf(
+        KEY_BTN_ATTACK to Point(198, 965),
+        KEY_BTN_FIND_MATCH to Point(395, 830),
+        KEY_BTN_DEPLOY_ATTACK to Point(1940, 991),
+        KEY_BTN_NEXT to Point(2151, 774),
+        KEY_BTN_END_BATTLE to Point(222, 827),
+        KEY_BTN_OK_RESULT to Point(1417, 688),
+        KEY_BTN_RETURN_HOME to Point(1204, 927),
+        KEY_BTN_UPGRADE_MENU to Point(1138, 76),
+        KEY_BTN_UPGRADE_WALL_GOLD to Point(1421, 908),
+        KEY_BTN_UPGRADE_WALL_ELIXIR to Point(1628, 829),
+        KEY_BTN_CONFIRM_WALL_UPGRADE to Point(1561, 962)
+    )
 
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+    }
+
+    /**
+     * Khởi tạo tọa độ mặc định nếu chưa có
+     * Gọi hàm này khi App khởi động lần đầu
+     */
+    fun initializeDefaultCoordinates(context: Context) {
+        val prefs = getPrefs(context)
+        val isInitialized = prefs.getBoolean(KEY_DEFAULTS_INITIALIZED, false)
+
+        if (!isInitialized) {
+            Timber.d("╔════════════════════════════════════════════╗")
+            Timber.d("║  🎯 INITIALIZING DEFAULT COORDINATES       ║")
+            Timber.d("╚════════════════════════════════════════════╝")
+
+            val editor = prefs.edit()
+
+            // Lưu tất cả tọa độ mặc định
+            DEFAULT_COORDINATES.forEach { (key, point) ->
+                editor.putInt("${key}_x", point.x)
+                editor.putInt("${key}_y", point.y)
+                Timber.d("✅ ${getButtonDisplayName(key)}: (${point.x}, ${point.y})")
+            }
+
+            // Đánh dấu đã khởi tạo
+            editor.putBoolean(KEY_DEFAULTS_INITIALIZED, true)
+            editor.apply()
+
+            Timber.d("╔════════════════════════════════════════════╗")
+            Timber.d("║  ✅ DEFAULT COORDINATES INITIALIZED        ║")
+            Timber.d("╚════════════════════════════════════════════╝")
+        } else {
+            Timber.d("ℹ️ Default coordinates already initialized")
+        }
+    }
+
+    /**
+     * Kiểm tra xem nút đã được config bởi user chưa
+     */
+    fun isUserConfigured(context: Context, key: String): Boolean {
+        val prefs = getPrefs(context)
+        return prefs.contains("${key}_x") &&
+                prefs.getInt("${key}_x", 0) != DEFAULT_COORDINATES[key]?.x
+    }
+
+    /**
+     * Reset về tọa độ mặc định
+     */
+    fun resetToDefault(context: Context, key: String) {
+        val defaultPoint = DEFAULT_COORDINATES[key] ?: return
+        saveCoordinate(context, key, defaultPoint.x, defaultPoint.y)
+        Timber.d("🔄 Reset ${getButtonDisplayName(key)} to default: (${defaultPoint.x}, ${defaultPoint.y})")
+    }
+
+    /**
+     * Reset TẤT CẢ về tọa độ mặc định
+     */
+    fun resetAllToDefault(context: Context) {
+        Timber.d("╔════════════════════════════════════════════╗")
+        Timber.d("║  🔄 RESETTING ALL TO DEFAULT               ║")
+        Timber.d("╚════════════════════════════════════════════╝")
+
+        DEFAULT_COORDINATES.forEach { (key, point) ->
+            saveCoordinate(context, key, point.x, point.y)
+        }
+
+        Timber.d("✅ All coordinates reset to default")
     }
 
     fun getButtonDisplayName(key: String): String {
@@ -67,7 +150,6 @@ object CoordinateManager {
             .putInt(KEY_GAME_HEIGHT, height)
             .apply()
 
-        // Log độ phân giải game
         Timber.d("╔════════════════════════════════════════════╗")
         Timber.d("║  GAME RESOLUTION SAVED                     ║")
         Timber.d("╠════════════════════════════════════════════╣")
@@ -113,19 +195,21 @@ object CoordinateManager {
             .putInt("${key}_y", gameY)
             .apply()
 
-        // === IN RA LOGCAT KHI LƯU TỌA ĐỘ ===
         val buttonName = getButtonDisplayName(key)
         val realScreen = getRealScreenSize(context)
         val gameRes = getGameResolution(context)
 
-        // Tính tọa độ Screen tương ứng
         val relativeX = gameX.toFloat() / gameRes.x
         val relativeY = gameY.toFloat() / gameRes.y
         val screenX = (relativeX * realScreen.x).toInt()
         val screenY = (relativeY * realScreen.y).toInt()
 
+        // Kiểm tra xem có phải tọa độ mặc định không
+        val isDefault = DEFAULT_COORDINATES[key]?.let { it.x == gameX && it.y == gameY } ?: false
+        val configType = if (isDefault) "DEFAULT" else "USER CONFIG"
+
         Timber.d("╔════════════════════════════════════════════╗")
-        Timber.d("║  ✅ COORDINATE SAVED                       ║")
+        Timber.d("║  ✅ COORDINATE SAVED ($configType)        ")
         Timber.d("╠════════════════════════════════════════════╣")
         Timber.d("║  Button: $buttonName")
         Timber.d("║  Key: $key")
@@ -146,7 +230,15 @@ object CoordinateManager {
 
     fun getCoordinate(context: Context, key: String): Point {
         val prefs = getPrefs(context)
-        return Point(prefs.getInt("${key}_x", 0), prefs.getInt("${key}_y", 0))
+        val x = prefs.getInt("${key}_x", 0)
+        val y = prefs.getInt("${key}_y", 0)
+
+        // Nếu chưa có tọa độ, trả về tọa độ mặc định
+        if (x == 0 && y == 0) {
+            return DEFAULT_COORDINATES[key] ?: Point(0, 0)
+        }
+
+        return Point(x, y)
     }
 
     fun logAllSavedCoordinates(context: Context): String {
@@ -167,22 +259,23 @@ object CoordinateManager {
             KEY_BTN_CONFIRM_WALL_UPGRADE
         )
 
-        // In chi tiết vào Logcat
         Timber.d("╔════════════════════════════════════════════════════════════╗")
         Timber.d("║  📊 ALL SAVED COORDINATES SUMMARY                          ║")
         Timber.d("╠════════════════════════════════════════════════════════════╣")
 
         for (key in allKeys) {
             val p = getCoordinate(context, key)
-            val status = if (p.x > 0) "✅ Đã lưu" else "❌ Chưa lưu"
+            val isUserConfig = isUserConfigured(context, key)
+            val configType = if (isUserConfig) "[USER]" else "[DEFAULT]"
+            val status = if (p.x > 0) "✅" else "❌"
             val buttonName = getButtonDisplayName(key)
 
-            sb.append("$status: $buttonName\n")
+            sb.append("$status $configType: $buttonName\n")
 
             if (p.x > 0) {
-                Timber.d("║  ✅ ${buttonName.padEnd(35)} │ (${"${p.x}, ${p.y}".padEnd(12)}) ║")
+                Timber.d("║  $status ${configType.padEnd(10)} ${buttonName.padEnd(25)} │ (${"${p.x}, ${p.y}".padEnd(12)}) ║")
             } else {
-                Timber.d("║  ❌ ${buttonName.padEnd(35)} │ (Not saved)  ║")
+                Timber.d("║  ❌ [MISSING]  ${buttonName.padEnd(25)} │ (Not saved)  ║")
             }
         }
 

@@ -7,7 +7,7 @@ object SettingsManager {
     private const val PREF_NAME = "coc_bot_settings"
 
     // Các key lưu trữ
-    const val KEY_API_KEY = "api_key" // Mới thêm
+    const val KEY_API_KEY = "api_key"
     const val KEY_GOLD_THRESHOLD = "gold_threshold"
     const val KEY_ELIXIR_THRESHOLD = "elixir_threshold"
     const val KEY_UPGRADE_GOLD = "upgrade_gold"
@@ -15,6 +15,7 @@ object SettingsManager {
     const val KEY_ATTACK_DURATION = "attack_duration"
     const val KEY_MATCHES_BEFORE_UPGRADE = "matches_before_upgrade"
     const val KEY_ENABLE_WALL = "enable_wall"
+    const val KEY_ENABLE_LOOP_ATTACK = "enable_loop_attack" // MỚI: Lặp lại thả quân
 
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -27,11 +28,15 @@ object SettingsManager {
 
     fun saveSettings(
         context: Context,
-        apiKey: String, // Thêm tham số
-        goldThreshold: Int, elixirThreshold: Int,
-        upgradeGold: Int, upgradeElixir: Int,
-        attackDuration: Int, matches: Int,
-        enableWall: Boolean
+        apiKey: String,
+        goldThreshold: Int,
+        elixirThreshold: Int,
+        upgradeGold: Int,
+        upgradeElixir: Int,
+        attackDuration: Int,
+        matches: Int,
+        enableWall: Boolean,
+        enableLoopAttack: Boolean // MỚI
     ) {
         getPrefs(context).edit().apply {
             putString(KEY_API_KEY, apiKey)
@@ -42,6 +47,7 @@ object SettingsManager {
             putInt(KEY_ATTACK_DURATION, attackDuration)
             putInt(KEY_MATCHES_BEFORE_UPGRADE, matches)
             putBoolean(KEY_ENABLE_WALL, enableWall)
+            putBoolean(KEY_ENABLE_LOOP_ATTACK, enableLoopAttack)
             apply()
         }
     }
@@ -56,7 +62,8 @@ object SettingsManager {
             upgradeElixir = p.getInt(KEY_UPGRADE_ELIXIR, 5000000),
             attackDuration = p.getInt(KEY_ATTACK_DURATION, 60),
             matchesBeforeUpgrade = p.getInt(KEY_MATCHES_BEFORE_UPGRADE, 3),
-            enableWall = p.getBoolean(KEY_ENABLE_WALL, true)
+            enableWall = p.getBoolean(KEY_ENABLE_WALL, true),
+            enableLoopAttack = p.getBoolean(KEY_ENABLE_LOOP_ATTACK, true) // Mặc định BẬT
         )
     }
 }
@@ -69,5 +76,6 @@ data class BotSettings(
     val upgradeElixir: Int,
     val attackDuration: Int,
     val matchesBeforeUpgrade: Int,
-    val enableWall: Boolean
+    val enableWall: Boolean,
+    val enableLoopAttack: Boolean // MỚI
 )

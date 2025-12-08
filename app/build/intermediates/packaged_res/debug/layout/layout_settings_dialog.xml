@@ -183,6 +183,16 @@
                     android:hint="Dầu (5M)"/>
             </LinearLayout>
             
+            <CheckBox
+                android:id="@+id/cbLoopAttack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Lặp lại thả quân (loop attack)"
+                android:textSize="12sp"
+                android:minHeight="0dp"
+                android:layout_marginTop="5dp"
+                android:checked="true"/>
+            
             <Space
                 android:layout_width="match_parent"
                 android:layout_height="10dp"/>

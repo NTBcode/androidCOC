@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import com.cocauto.processor.ImageProcessor
 import com.cocauto.processor.OCREngine
-// --- SỬA IMPORT: ResourceData giờ nằm ở Service ---
 import com.cocauto.service.ResourceData
 import com.cocauto.service.GeminiResult
 import com.cocauto.service.GeminiVisionService
@@ -35,6 +34,7 @@ class GameLogic(
     var matchesBeforeUpgrade = 3
     var enableWallUpgrade = true
     var enableResourceFilter = true
+    var enableLoopAttack = true // Mặc định bật lặp lại thả quân
 
     @Volatile var isRunning = false
     @Volatile var isTesting = false
@@ -44,11 +44,13 @@ class GameLogic(
     private var selectedAttackScripts: List<String> = emptyList()
     private var currentScriptIndex = 0
 
+    // Biến đếm số tường đã nâng
+    private var wallUpgradeCount = 0
+
     fun setApiKey(key: String) {
         if (key.isNotBlank()) geminiService = GeminiVisionService(key)
     }
 
-    // --- LOGIC GỬI ẢNH CHO AI VỚI CƠ CHẾ THỬ LẠI (RETRY) ---
     private suspend fun analyzeWithRetry(
         getScreenshot: suspend () -> Bitmap?,
         maxRetries: Int = 3
@@ -69,14 +71,11 @@ class GameLogic(
 
             val result = geminiService?.analyzeScreenshot(screenshot)
 
-            // Nếu AI trả về kết quả hợp lệ (không phải unknown), chốt luôn
             if (result != null && result.type != "unknown") {
                 return result
             }
 
-            // Nếu lỗi, thử lại
             attempt++
-            onLog("⚠️ AI chưa rõ (${attempt}/${maxRetries}). Thử lại...")
             delay(1500)
         }
         return null
@@ -118,41 +117,48 @@ class GameLogic(
         while (isRunning && coroutineContext.isActive) {
             try {
                 if (enableWallUpgrade) {
-                    onLog("🤖 AI Check nhà...")
+                    // === [THAY ĐỔI] LUÔN CLICK DỌN MÀN HÌNH TRƯỚC KHI NHẬN DIỆN ===
+                    // Click vào (5,5) để tắt popup/thông báo bất kể đang ở đâu
+                    // Điều này đảm bảo khi chụp ảnh, tài nguyên sẽ hiện rõ
+                    // onLog("🖱️ Click dọn màn hình (5,5)...") // Có thể comment dòng này nếu thấy spam log
+                    gestureDispatcher.tap(5f, 5f)
+                    delay(250)
+                    gestureDispatcher.tap(5f, 5f)
+                    delay(800) // Chờ 0.8s cho UI ổn định
 
+                    // === SAU ĐÓ MỚI GỌI GEMINI ===
                     val aiResult = analyzeWithRetry(getScreenshot)
 
                     if (aiResult != null && aiResult.type == "home") {
                         val playerRes = aiResult.resources
-                        onLog("Kho: 🟡${formatK(playerRes.gold)} 🟣${formatK(playerRes.elixir)}")
+                        // CHỈ IN RA LƯỢNG VÀNG VÀ DẦU
+                        onLog("🏠 Nhà: 🟡${formatK(playerRes.gold)} 🟣${formatK(playerRes.elixir)}")
 
                         if (playerRes.gold >= upgradeGoldTrigger || playerRes.elixir >= upgradeElixirTrigger) {
                             val useGold = playerRes.gold >= upgradeGoldTrigger
-                            onLog("=> Dư tiền. Nâng tường...")
+                            // IN RA ĐANG NÂNG TƯỜNG
                             if (upgradeWallSmart(getScreenshot, useGold)) {
-                                onLog("✅ Đã nâng!")
+                                wallUpgradeCount++
+                                onLog("✅ Đã nâng: $wallUpgradeCount tường")
                             } else {
-                                onLog("⚠️ Lỗi nâng. Farm tiếp...")
                                 if (performFarming(getScreenshot)) { }
                             }
                             delay(2000)
                         } else {
-                            onLog("=> Thiếu tiền. Farm tiếp...")
                             if (performFarming(getScreenshot)) { }
                         }
                     } else {
-                        onLog("⚠️ AI: Không phải nhà chính hoặc lỗi mạng")
+                        // Nếu Gemini bảo không phải Home (ví dụ Loading, Enemy...) thì đợi chút rồi lặp lại
                         delay(2000)
                     }
                 } else {
-                    onLog("Chế độ: CHỈ FARM")
                     if (performFarming(getScreenshot)) { }
                 }
 
                 if (isRunning) delay(3000)
 
             } catch (e: Exception) {
-                onLog("Lỗi Main: ${e.message}")
+                onLog("Lỗi: ${e.message}")
                 e.printStackTrace()
                 delay(3000)
             }
@@ -161,13 +167,14 @@ class GameLogic(
     }
 
     private suspend fun performFarming(getScreenshot: suspend () -> Bitmap?): Boolean {
+        onLog("⚔️ Đang đi farm...")
+
         if (!clickButton(CoordinateManager.KEY_BTN_ATTACK)) return false
         delay(2000)
         if (!clickButton(CoordinateManager.KEY_BTN_FIND_MATCH)) return false
         delay(3500)
         if (!clickButton(CoordinateManager.KEY_BTN_DEPLOY_ATTACK)) { }
 
-        onLog("☁️ Tìm địch (3.5s)...")
         delay(3500)
 
         var searchCount = 0
@@ -176,7 +183,6 @@ class GameLogic(
 
         while (isRunning && searchCount < maxSearch && coroutineContext.isActive) {
             searchCount++
-            onLog("🤖 AI quét #$searchCount...")
 
             val aiResult = analyzeWithRetry(getScreenshot)
 
@@ -187,16 +193,16 @@ class GameLogic(
                 val isResourceOk = if (enableResourceFilter) (isGoldOk && isElixirOk) else true
 
                 if (isResourceOk) {
-                    onLog("⚔️ TẤN CÔNG: 🟡${formatK(enemyRes.gold)} 🟣${formatK(enemyRes.elixir)}")
+                    // CHỈ IN RA LOG TẤN CÔNG VÀ TÀI NGUYÊN ĐỐI THỦ
+                    onLog("🎯 Tấn công: 🟡${formatK(enemyRes.gold)} 🟣${formatK(enemyRes.elixir)}")
                     foundTarget = true
                     break
                 } else {
-                    onLog("⏭️ Next: 🟡${formatK(enemyRes.gold)} 🟣${formatK(enemyRes.elixir)}")
+                    onLog("⏭️ Next")
                     if (!clickButton(CoordinateManager.KEY_BTN_NEXT)) return false
                     delay(3500)
                 }
             } else {
-                onLog("⚠️ AI chưa rõ. Next...")
                 if (!clickButton(CoordinateManager.KEY_BTN_NEXT)) return false
                 delay(1000)
             }
@@ -206,7 +212,7 @@ class GameLogic(
             executeAttackSequence()
             return true
         } else {
-            onLog("🏠 Không tìm thấy. Về nhà.")
+            onLog("🏠 Về nhà")
             returnHome()
             return false
         }
@@ -215,12 +221,19 @@ class GameLogic(
     private suspend fun executeAttackSequence() {
         val startTime = System.currentTimeMillis()
         val durationMs = attackDuration * 1000L
-        onLog("🔥 BẮT ĐẦU TẤN CÔNG...")
-        while (System.currentTimeMillis() - startTime < durationMs && isRunning && coroutineContext.isActive) {
+
+        // Nếu TẮT lặp lại, chỉ chạy 1 lần
+        if (!enableLoopAttack) {
             runOneScriptCycle()
-            delay(500)
+            delay(durationMs) // Chờ hết thời gian
+        } else {
+            // Nếu BẬT lặp lại, chạy liên tục đến hết thời gian
+            while (System.currentTimeMillis() - startTime < durationMs && isRunning && coroutineContext.isActive) {
+                runOneScriptCycle()
+                delay(500)
+            }
         }
-        onLog("🏁 Kết thúc trận.")
+
         clickButton(CoordinateManager.KEY_BTN_END_BATTLE)
         delay(1500)
         clickButton(CoordinateManager.KEY_BTN_OK_RESULT)
@@ -245,10 +258,16 @@ class GameLogic(
     }
 
     private suspend fun upgradeWallSmart(getScreenshot: suspend () -> Bitmap?, useGold: Boolean): Boolean {
+        // IN RA ĐANG NÂNG TƯỜNG
+        onLog("🧱 Đang nâng tường...")
+
         if (!clickButton(CoordinateManager.KEY_BTN_UPGRADE_MENU)) return false
         delay(1500)
         val wallFound = findWallInMenu(getScreenshot)
-        if (!wallFound) { clickButton(CoordinateManager.KEY_BTN_RETURN_HOME); return false }
+        if (!wallFound) {
+            clickButton(CoordinateManager.KEY_BTN_RETURN_HOME)
+            return false
+        }
         delay(1500)
         val upgradeKey = if (useGold) CoordinateManager.KEY_BTN_UPGRADE_WALL_GOLD else CoordinateManager.KEY_BTN_UPGRADE_WALL_ELIXIR
         clickButton(upgradeKey)
@@ -281,13 +300,15 @@ class GameLogic(
                 if (foundRect != null) {
                     val clickX = foundRect.x + (foundRect.width / 2)
                     val clickY = foundRect.y + (foundRect.height / 2)
-                    onLog("✅ CENTER CLICK: Wall found at ($clickX, $clickY)")
                     gestureDispatcher.tap(clickX.toFloat(), clickY.toFloat())
                     return true
                 }
             }
             swipeCount++
-            if (swipeCount > maxSwipes) { direction = if(direction=="down") "up" else "down"; swipeCount=0 }
+            if (swipeCount > maxSwipes) {
+                direction = if(direction=="down") "up" else "down"
+                swipeCount=0
+            }
             performMenuSwipe(direction)
             delay(1000)
         }
@@ -305,10 +326,8 @@ class GameLogic(
         val pt = CoordinateManager.getCoordinate(context, key)
         if (pt.x <= 0) {
             if (key == CoordinateManager.KEY_BTN_DEPLOY_ATTACK) return true
-            onLog("⚠️ Chưa cài: ${CoordinateManager.getButtonDisplayName(key)}")
             return false
         }
-        onLog("👆 Click '${CoordinateManager.getButtonDisplayName(key)}'")
         gestureDispatcher.tap(pt.x.toFloat(), pt.y.toFloat())
         return true
     }
@@ -349,7 +368,7 @@ class GameLogic(
     fun release() { ocrEngine.release() }
 
     suspend fun testAttackScript(scriptPath: String, onLog: (String) -> Unit) {
-        onLog("🎬 Test script: ${scriptPath.substringAfterLast("/")}")
+        onLog("🎬 Test: ${scriptPath.substringAfterLast("/")}")
         val recordingData = if (scriptPath.startsWith("assets/")) {
             attackRecorder.loadRecordingFromAssets(scriptPath.substringAfter("assets/"))
         } else {
@@ -361,16 +380,16 @@ class GameLogic(
         }
         val gestures = attackRecorder.buildGestureSummary(recordingData.actions)
         if (gestures.isEmpty()) {
-            onLog("⚠️ Không có thao tác nào để chạy.")
+            onLog("⚠️ Không có thao tác.")
             return
         }
         isTesting = true
         try {
-            onLog("▶️ Bắt đầu phát lại...")
+            onLog("▶️ Bắt đầu...")
             playGestures(gestures)
-            onLog("✅ Test hoàn tất.")
+            onLog("✅ Hoàn tất")
         } catch (e: Exception) {
-            onLog("❌ Lỗi khi test: ${e.message}")
+            onLog("❌ Lỗi: ${e.message}")
         } finally {
             isTesting = false
         }
