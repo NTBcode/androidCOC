@@ -6,6 +6,7 @@ import android.graphics.Point
 import android.os.Build
 import android.util.DisplayMetrics
 import android.view.WindowManager
+import timber.log.Timber
 
 object CoordinateManager {
     private const val PREF_NAME = "coc_coordinates"
@@ -65,6 +66,14 @@ object CoordinateManager {
             .putInt(KEY_GAME_WIDTH, width)
             .putInt(KEY_GAME_HEIGHT, height)
             .apply()
+
+        // Log độ phân giải game
+        Timber.d("╔════════════════════════════════════════════╗")
+        Timber.d("║  GAME RESOLUTION SAVED                     ║")
+        Timber.d("╠════════════════════════════════════════════╣")
+        Timber.d("║  Width:  ${width}px")
+        Timber.d("║  Height: ${height}px")
+        Timber.d("╚════════════════════════════════════════════╝")
     }
 
     fun getGameResolution(context: Context): Point {
@@ -103,6 +112,36 @@ object CoordinateManager {
             .putInt("${key}_x", gameX)
             .putInt("${key}_y", gameY)
             .apply()
+
+        // === IN RA LOGCAT KHI LƯU TỌA ĐỘ ===
+        val buttonName = getButtonDisplayName(key)
+        val realScreen = getRealScreenSize(context)
+        val gameRes = getGameResolution(context)
+
+        // Tính tọa độ Screen tương ứng
+        val relativeX = gameX.toFloat() / gameRes.x
+        val relativeY = gameY.toFloat() / gameRes.y
+        val screenX = (relativeX * realScreen.x).toInt()
+        val screenY = (relativeY * realScreen.y).toInt()
+
+        Timber.d("╔════════════════════════════════════════════╗")
+        Timber.d("║  ✅ COORDINATE SAVED                       ║")
+        Timber.d("╠════════════════════════════════════════════╣")
+        Timber.d("║  Button: $buttonName")
+        Timber.d("║  Key: $key")
+        Timber.d("╠════════════════════════════════════════════╣")
+        Timber.d("║  GAME COORDINATES (Saved):                 ║")
+        Timber.d("║    X: $gameX")
+        Timber.d("║    Y: $gameY")
+        Timber.d("╠════════════════════════════════════════════╣")
+        Timber.d("║  SCREEN COORDINATES (Runtime):             ║")
+        Timber.d("║    X: $screenX")
+        Timber.d("║    Y: $screenY")
+        Timber.d("╠════════════════════════════════════════════╣")
+        Timber.d("║  RESOLUTION:                               ║")
+        Timber.d("║    Game:   ${gameRes.x} x ${gameRes.y}")
+        Timber.d("║    Screen: ${realScreen.x} x ${realScreen.y}")
+        Timber.d("╚════════════════════════════════════════════╝")
     }
 
     fun getCoordinate(context: Context, key: String): Point {
@@ -110,7 +149,6 @@ object CoordinateManager {
         return Point(prefs.getInt("${key}_x", 0), prefs.getInt("${key}_y", 0))
     }
 
-    // --- ĐÃ SỬA: Thêm đầy đủ các key vào danh sách log ---
     fun logAllSavedCoordinates(context: Context): String {
         val sb = StringBuilder()
         sb.append("--- TRẠNG THÁI CÁC NÚT ---\n")
@@ -123,18 +161,33 @@ object CoordinateManager {
             KEY_BTN_END_BATTLE,
             KEY_BTN_OK_RESULT,
             KEY_BTN_RETURN_HOME,
-            // Thêm các nút nâng cấp
             KEY_BTN_UPGRADE_MENU,
             KEY_BTN_UPGRADE_WALL_GOLD,
             KEY_BTN_UPGRADE_WALL_ELIXIR,
             KEY_BTN_CONFIRM_WALL_UPGRADE
         )
 
+        // In chi tiết vào Logcat
+        Timber.d("╔════════════════════════════════════════════════════════════╗")
+        Timber.d("║  📊 ALL SAVED COORDINATES SUMMARY                          ║")
+        Timber.d("╠════════════════════════════════════════════════════════════╣")
+
         for (key in allKeys) {
             val p = getCoordinate(context, key)
             val status = if (p.x > 0) "✅ Đã lưu" else "❌ Chưa lưu"
-            sb.append("$status: ${getButtonDisplayName(key)}\n")
+            val buttonName = getButtonDisplayName(key)
+
+            sb.append("$status: $buttonName\n")
+
+            if (p.x > 0) {
+                Timber.d("║  ✅ ${buttonName.padEnd(35)} │ (${"${p.x}, ${p.y}".padEnd(12)}) ║")
+            } else {
+                Timber.d("║  ❌ ${buttonName.padEnd(35)} │ (Not saved)  ║")
+            }
         }
+
+        Timber.d("╚════════════════════════════════════════════════════════════╝")
+
         return sb.toString()
     }
 }

@@ -1,10 +1,9 @@
 package com.cocauto.processor
 
 import android.content.Context
-import android.graphics.Point
+import android.graphics.Bitmap
 import com.googlecode.tesseract.android.TessBaseAPI
 import org.opencv.core.Mat
-import org.opencv.core.Rect
 import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
@@ -33,7 +32,7 @@ class OCREngine(private val context: Context) {
 
             tessBaseAPI = TessBaseAPI().apply {
                 init(tessDataPath, "eng")
-                // Cấu hình mặc định để đọc chữ cái
+                // Chỉ nhận diện ký tự chữ cái và số
                 setVariable(TessBaseAPI.VAR_CHAR_WHITELIST, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")
             }
         } catch (e: Exception) {
@@ -42,43 +41,68 @@ class OCREngine(private val context: Context) {
     }
 
     /**
-     * TÌM CHỮ TRONG VÙNG CHỈ ĐỊNH (Dùng để tìm chữ "Wall")
+     * Hàm tìm Text và trả về OpenCV Rect (x, y, width, height)
+     * Dùng để tìm chữ "wall" để click vào tâm
      */
-    fun findTextInRegion(screen: Mat, searchText: String, searchRegion: Rect? = null): Point? {
+    fun findTextRect(screen: Mat, searchText: String, searchRegion: org.opencv.core.Rect? = null): org.opencv.core.Rect? {
+        // Đảm bảo roiMat luôn được khởi tạo
+        val roiMat: Mat = if (searchRegion != null) {
+            imageProcessor.cropROI(screen, searchRegion) ?: screen.clone()
+        } else {
+            screen.clone()
+        }
+
         try {
-            val roi = if (searchRegion != null) {
-                imageProcessor.cropROI(screen, searchRegion)
-            } else {
-                screen.clone()
-            }
+            val processedMat = imageProcessor.processWhiteText(roiMat)
+            val bitmap = imageProcessor.matToBitmap(processedMat)
+            processedMat.release()
 
-            // Xử lý ảnh để làm nổi bật chữ trắng
-            val processed = imageProcessor.processWhiteText(roi)
-            val bitmap = imageProcessor.matToBitmap(processed)
-
-            // Cấu hình Tesseract
             tessBaseAPI?.pageSegMode = TessBaseAPI.PageSegMode.PSM_SPARSE_TEXT
             tessBaseAPI?.setImage(bitmap)
+            tessBaseAPI?.utF8Text
 
-            val detectedText = tessBaseAPI?.utF8Text ?: ""
+            val iterator = tessBaseAPI?.resultIterator
+            iterator?.begin()
 
-            // Release memory
-            if (searchRegion != null) roi.release()
-            processed.release()
+            if (iterator != null) {
+                do {
+                    val text = iterator.getUTF8Text(TessBaseAPI.PageIteratorLevel.RIL_WORD)
+                    if (text != null && text.contains(searchText, ignoreCase = true)) {
 
-            if (detectedText.contains(searchText, ignoreCase = true)) {
-                // Trả về tâm của vùng tìm thấy
-                val centerX = if (searchRegion != null) searchRegion.x + searchRegion.width / 2 else screen.cols() / 2
-                val centerY = if (searchRegion != null) searchRegion.y + searchRegion.height / 2 else screen.rows() / 2
+                        // Lấy Box (IntArray: [left, top, right, bottom])
+                        val boxArr: IntArray? = iterator.getBoundingBox(TessBaseAPI.PageIteratorLevel.RIL_WORD)
 
-                Timber.d("Found '$searchText' at ($centerX, $centerY)")
-                return Point(centerX, centerY)
+                        if (boxArr != null && boxArr.size >= 4) {
+                            val left = boxArr[0]
+                            val top = boxArr[1]
+                            val right = boxArr[2]
+                            val bottom = boxArr[3]
+
+                            val width = right - left
+                            val height = bottom - top
+
+                            val regionX = searchRegion?.x ?: 0
+                            val regionY = searchRegion?.y ?: 0
+
+                            val absX = left + regionX
+                            val absY = top + regionY
+
+                            // Trả về Rect của OpenCV
+                            val resultRect = org.opencv.core.Rect(absX, absY, width, height)
+
+                            Timber.d("✅ OCR Found '$text' at $resultRect")
+                            return resultRect
+                        }
+                    }
+                } while (iterator.next(TessBaseAPI.PageIteratorLevel.RIL_WORD))
             }
             return null
 
         } catch (e: Exception) {
-            Timber.e(e, "Find text error")
+            Timber.e(e, "findTextRect error")
             return null
+        } finally {
+            roiMat.release()
         }
     }
 
@@ -86,7 +110,3 @@ class OCREngine(private val context: Context) {
         tessBaseAPI?.end()
     }
 }
-
-// Data class giữ lại để tránh lỗi tham chiếu nếu có file khác dùng,
-// dù Gemini trả về ResourceData riêng cũng được.
-data class ResourceData(val gold: Int, val elixir: Int)

@@ -41,7 +41,7 @@ class RecordingOverlayController(private val context: Context) {
             WindowManager.LayoutParams.TYPE_PHONE
         }
 
-        // === LAYER 1: Màn hình cảm ứng (Chặn toàn bộ thao tác xuống game) ===
+        // === LAYER 1: Màn hình cảm ứng (Full màn hình, ABSOLUTE) ===
         val interceptView = View(context)
         val interceptParams = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -49,9 +49,10 @@ class RecordingOverlayController(private val context: Context) {
             layoutFlag,
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
                     WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, // QUAN TRỌNG: Full màn hình
             PixelFormat.TRANSLUCENT
         )
+        // Không set gravity hoặc x,y vì MATCH_PARENT sẽ tự full
 
         interceptView.setOnTouchListener { _, event ->
             val rawX = event.rawX
@@ -61,38 +62,29 @@ class RecordingOverlayController(private val context: Context) {
             // Chuyển đổi tọa độ màn hình sang tọa độ Game
             val gamePoint = CoordinateManager.convertScreenToGame(context, rawX, rawY)
 
-            // Lấy tham chiếu nút Stop để update số lượng
             val stopBtn = touchInterceptView?.tag as? Button
 
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
-                    // 1. CHẠM: Chỉ lưu mốc thời gian và vị trí bắt đầu
                     tempStartX = gamePoint.x
                     tempStartY = gamePoint.y
                     actionStartTime = currentTime
                 }
 
                 MotionEvent.ACTION_MOVE -> {
-                    // 2. DI CHUYỂN: KHÔNG LÀM GÌ CẢ
-                    // Game bên dưới sẽ đứng yên. Bạn cứ tưởng tượng mình đang vẽ lên mặt kính.
                 }
 
                 MotionEvent.ACTION_UP -> {
-                    // 3. NHẤC TAY: GHI DỮ LIỆU
                     val duration = currentTime - actionStartTime
-
-                    // Tính delay so với thao tác trước
                     val delayBefore = if (recordedActions.isEmpty()) 0L else (actionStartTime - lastActionEndTime)
                     lastActionEndTime = currentTime
 
-                    // Tính khoảng cách để phân loại Click hay Swipe
                     val dist = hypot((gamePoint.x - tempStartX).toDouble(), (gamePoint.y - tempStartY).toDouble())
 
                     val type: String
                     val finalEndX: Int
                     val finalEndY: Int
 
-                    // Ngưỡng lọc rung tay: Dưới 40px tính là Click tại chỗ
                     if (dist < 40) {
                         type = "CLICK"
                         finalEndX = tempStartX
@@ -103,21 +95,17 @@ class RecordingOverlayController(private val context: Context) {
                         finalEndY = gamePoint.y
                     }
 
-                    // --- CHỐT ĐƠN: 1 THAO TÁC = 1 DÒNG ---
                     recordedActions.add(TouchAction(type, tempStartX, tempStartY, finalEndX, finalEndY, duration, delayBefore))
-
-                    // Update số lượng lên nút Stop
                     stopBtn?.text = "STOP (${recordedActions.size})"
                 }
             }
-            // QUAN TRỌNG: return true để "ăn" luôn sự kiện, không cho truyền xuống game
             true
         }
 
         touchInterceptView = interceptView
         try { windowManager.addView(touchInterceptView, interceptParams) } catch (e: Exception) {}
 
-        // === LAYER 2: Nút Stop (Nằm đè lên Layer 1) ===
+        // === LAYER 2: Nút Stop (Cũng dùng Absolute Coordinates) ===
         addStopButton(layoutFlag, onStop)
     }
 
@@ -128,9 +116,11 @@ class RecordingOverlayController(private val context: Context) {
             textSize = 12f
             setTextColor(0xFFFFFFFF.toInt())
             background?.setTint(0xFFFF0000.toInt())
-            layoutParams = FrameLayout.LayoutParams(-2, -2).apply {
-                gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-                topMargin = 80
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.CENTER_HORIZONTAL // Chỉ căn giữa theo chiều ngang trong FrameLayout
             }
             setOnClickListener {
                 stopRecording(onStop)
@@ -138,18 +128,21 @@ class RecordingOverlayController(private val context: Context) {
         }
         controlLayout.addView(btnStop)
 
-        // Gán nút Stop vào tag của view cảm ứng để bên kia lấy ra update text
+        // Gán nút Stop vào tag của view cảm ứng
         touchInterceptView?.tag = btnStop
 
         val controlParams = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.MATCH_PARENT, // Width full
+            WindowManager.LayoutParams.WRAP_CONTENT, // Height wrap
             layoutFlag,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, // QUAN TRỌNG
             PixelFormat.TRANSLUCENT
         )
-        controlParams.gravity = Gravity.TOP
+        controlParams.gravity = Gravity.TOP or Gravity.START
+        controlParams.x = 0
+        controlParams.y = 100 // Cách top 100px (Absolute)
 
         overlayView = controlLayout
         try { windowManager.addView(overlayView, controlParams) } catch (e: Exception) {}

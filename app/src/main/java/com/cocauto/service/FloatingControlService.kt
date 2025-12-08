@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.ColorStateList
+import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.IBinder
@@ -22,7 +23,6 @@ import com.cocauto.utils.SettingsManager
 import kotlinx.coroutines.*
 import timber.log.Timber
 import java.io.File
-import android.graphics.Color
 
 class FloatingControlService : Service() {
     private var windowManager: WindowManager? = null
@@ -77,14 +77,35 @@ class FloatingControlService : Service() {
     private fun createFloatingView() {
         try {
             floatingView = LayoutInflater.from(this).inflate(R.layout.layout_floating_control, null)
-            val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE
-            params = WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT).apply {
-                gravity = Gravity.TOP or Gravity.START; x=0; y=100
+
+            // 1. Cấu hình WindowManager (ABSOLUTE COORDINATES)
+            val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+            } else {
+                WindowManager.LayoutParams.TYPE_PHONE
             }
+
+            params = WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                type,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                        WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                        WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, // QUAN TRỌNG
+                PixelFormat.TRANSLUCENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.START
+                x = 0
+                y = 100 // Vị trí khởi đầu (Absolute pixels)
+            }
+
             setupUI()
             setupDraggable()
             windowManager?.addView(floatingView, params)
-        } catch (e: Exception) { stopSelf() }
+        } catch (e: Exception) {
+            Timber.e(e, "Lỗi khi tạo Floating View")
+            stopSelf()
+        }
     }
 
     private fun setupUI() {
@@ -106,20 +127,13 @@ class FloatingControlService : Service() {
         v.findViewById<Button>(R.id.btnConfigPos)?.setOnClickListener { showPositionConfigDialog() }
         v.findViewById<Button>(R.id.btnSettings)?.setOnClickListener { showSettingsDialog() }
 
-        // --- PHẦN SỬA LỖI (TYPE MISMATCH VÀ HIỆN MENU) ---
         v.findViewById<Button>(R.id.btnRecord)?.setOnClickListener {
-            // Ẩn menu để ghi hình
             floatingView?.visibility = View.GONE
-
-            recordingController.startRecording { path, count ->
-                // 1. QUAN TRỌNG: Hiện lại menu ngay lập tức bất kể kết quả
+            // Explicitly typed lambda to fix Type Mismatch error
+            recordingController.startRecording { path: String?, count: Int ->
                 floatingView?.visibility = View.VISIBLE
-
-                // 2. Kiểm tra path có null không (để fix lỗi Type Mismatch)
                 if (path != null) {
-                    // path ở đây đã được đảm bảo là String (không null)
                     AutoService.getInstance()?.updateAttackScripts(listOf(path))
-
                     val fileName = File(path).name
                     v.findViewById<TextView>(R.id.tvScriptName)?.text = fileName
                     addLog("🎥 Đã ghi: $count thao tác")
@@ -129,7 +143,6 @@ class FloatingControlService : Service() {
                 }
             }
         }
-        // --------------------------------------------------
 
         v.findViewById<Button>(R.id.btnSelectScript)?.setOnClickListener { showScriptSelectionDialog() }
         v.findViewById<Button>(R.id.btnTestAttack)?.setOnClickListener { testSelectedAttackScript() }
@@ -165,13 +178,41 @@ class FloatingControlService : Service() {
     }
 
     private fun showPositionConfigDialog() {
-        floatingView?.visibility=View.GONE
+        floatingView?.visibility = View.GONE
+        
         val opts = arrayOf("1. Nút Tấn công", "2. Nút Tìm trận", "3. Nút Xác nhận tấn công", "4. Nút Next", "5. Nút End Battle", "6. Nút OK", "7. Nút Về nhà", "8. Nút Upgrade Menu", "9. Nút Wall (Vàng)", "10. Nút Wall (Dầu)", "11. Confirm Wall")
         val keys = arrayOf(CoordinateManager.KEY_BTN_ATTACK, CoordinateManager.KEY_BTN_FIND_MATCH, CoordinateManager.KEY_BTN_DEPLOY_ATTACK, CoordinateManager.KEY_BTN_NEXT, CoordinateManager.KEY_BTN_END_BATTLE, CoordinateManager.KEY_BTN_OK_RESULT, CoordinateManager.KEY_BTN_RETURN_HOME, CoordinateManager.KEY_BTN_UPGRADE_MENU, CoordinateManager.KEY_BTN_UPGRADE_WALL_GOLD, CoordinateManager.KEY_BTN_UPGRADE_WALL_ELIXIR, CoordinateManager.KEY_BTN_CONFIRM_WALL_UPGRADE)
-        val d = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Chọn nút").setItems(opts) {_,i ->
-            targetController.showTarget(keys[i], opts[i]) { floatingView?.visibility=View.VISIBLE; showCoordinateSummary() }
-        }.setOnCancelListener{floatingView?.visibility=View.VISIBLE}.create()
-        if (Build.VERSION.SDK_INT>=26) d.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY) else d.window?.setType(WindowManager.LayoutParams.TYPE_SYSTEM_ALERT)
+        
+        val d = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Chọn nút")
+            .setItems(opts) { _, i ->
+                try {
+                    // Gọi showTarget với callback onError
+                    targetController.showTarget(
+                        keys[i], 
+                        opts[i], 
+                        onSaved = { 
+                            // Success callback
+                            floatingView?.visibility = View.VISIBLE
+                            showCoordinateSummary() 
+                        },
+                        onError = {
+                            // Error callback - KHÔI PHỤC MENU
+                            Timber.e("Target overlay failed, restoring menu")
+                            floatingView?.visibility = View.VISIBLE
+                            Toast.makeText(this, "Không thể hiển thị Target Overlay", Toast.LENGTH_SHORT).show()
+                        }
+                    )
+                } catch (e: Exception) {
+                    Timber.e(e, "Lỗi khi gọi showTarget")
+                    floatingView?.visibility = View.VISIBLE
+                    Toast.makeText(this, "Lỗi: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setOnCancelListener { floatingView?.visibility = View.VISIBLE }
+            .create()
+            
+        if (Build.VERSION.SDK_INT >= 26) d.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY) else d.window?.setType(WindowManager.LayoutParams.TYPE_SYSTEM_ALERT)
         d.show()
     }
 
