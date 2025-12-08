@@ -1,11 +1,11 @@
 [
     {
-        "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\drawable_ic_notification.xml.flat",
-        "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\drawable\\ic_notification.xml"
+        "merged": "com.cocauto.app-merged_res-32:/drawable_bg_button_secondary.xml.flat",
+        "source": "com.cocauto.app-main-34:/drawable/bg_button_secondary.xml"
     },
     {
-        "merged": "com.cocauto.app-merged_res-32:/layout_layout_settings_dialog.xml.flat",
-        "source": "com.cocauto.app-main-34:/layout/layout_settings_dialog.xml"
+        "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\drawable_ic_notification.xml.flat",
+        "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\drawable\\ic_notification.xml"
     },
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\drawable_ic_launcher_foreground.xml.flat",
@@ -14,6 +14,10 @@
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\xml_accessibility_service_config.xml.flat",
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\xml\\accessibility_service_config.xml"
+    },
+    {
+        "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\drawable_bg_key_dialog.xml.flat",
+        "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\drawable\\bg_key_dialog.xml"
     },
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
@@ -26,6 +30,14 @@
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\mipmap-mdpi_ic_launcher.webp.flat",
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\mipmap-mdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\layout_dialog_key_auth.xml.flat",
+        "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\layout\\dialog_key_auth.xml"
+    },
+    {
+        "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\drawable_ic_key_icon.xml.flat",
+        "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\drawable\\ic_key_icon.xml"
     },
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\drawable_bg_rounded_black_transparent.xml.flat",
@@ -56,12 +68,12 @@
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\mipmap-hdpi\\ic_launcher_round.webp"
     },
     {
-        "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\mipmap-xxhdpi_ic_launcher.webp.flat",
-        "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\mipmap-xxhdpi\\ic_launcher.webp"
-    },
-    {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\layout_floating_control.xml.flat",
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\layout\\floating_control.xml"
+    },
+    {
+        "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\mipmap-xxhdpi\\ic_launcher.webp"
     },
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\mipmap-hdpi_ic_launcher.webp.flat",
@@ -72,12 +84,20 @@
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\layout\\activity_main.xml"
     },
     {
+        "merged": "com.cocauto.app-merged_res-32:/drawable_bg_button_primary.xml.flat",
+        "source": "com.cocauto.app-main-34:/drawable/bg_button_primary.xml"
+    },
+    {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\layout_layout_floating_control.xml.flat",
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\layout\\layout_floating_control.xml"
     },
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\mipmap-mdpi_ic_launcher_round.webp.flat",
         "source": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-main-34:\\mipmap-mdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.cocauto.app-merged_res-32:/drawable_bg_key_input.xml.flat",
+        "source": "com.cocauto.app-main-34:/drawable/bg_key_input.xml"
     },
     {
         "merged": "C:\\Users\\abinh\\.gradle\\daemon\\8.5\\com.cocauto.app-merged_res-32:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",

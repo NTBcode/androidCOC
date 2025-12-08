@@ -1,13 +1,20 @@
 R_DEF: Internal format may change without notice
 local
+drawable bg_button_primary
+drawable bg_button_secondary
+drawable bg_key_dialog
+drawable bg_key_input
 drawable bg_rounded_black_transparent
+drawable ic_key_icon
 drawable ic_launcher_background
 drawable ic_launcher_foreground
 drawable ic_notification
 drawable ic_target_crosshair
 id btnApplySettings
 id btnCancel
+id btnCancelKey
 id btnCheckApi
+id btnCheckKey
 id btnConfigPos
 id btnHide
 id btnPlayPause
@@ -31,16 +38,19 @@ id etApiKeyMain
 id etAttackDuration
 id etElixirThreshold
 id etGoldThreshold
+id etKeyInput
 id etMatches
 id etUpgradeElixir
 id etUpgradeGold
 id expandedLayout
 id imgTarget
 id tvApiStatus
+id tvKeyStatus
 id tvLog
 id tvScriptName
 id tvTargetName
 layout activity_main
+layout dialog_key_auth
 layout floating_control
 layout layout_floating_control
 layout layout_settings_dialog

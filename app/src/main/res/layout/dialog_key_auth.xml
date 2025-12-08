@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="350dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_key_dialog"
+    android:padding="30dp">
+
+    <!-- Icon -->
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center_horizontal"
+        android:src="@drawable/ic_key_icon"
+        android:contentDescription="Key Icon"
+        android:layout_marginBottom="15dp"/>
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Welcome Back"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#333333"/>
+
+    <!-- Subtitle -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Vui lòng nhập Key để tiếp tục"
+        android:textSize="10sp"
+        android:textColor="#777777"
+        android:layout_marginBottom="25dp"/>
+
+    <!-- Input Container -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_key_input"
+        android:layout_marginBottom="5dp">
+
+        <EditText
+            android:id="@+id/etKeyInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:hint="Nhập key..."
+            android:textSize="11sp"
+            android:textColor="#333333"
+            android:textColorHint="#999999"
+            android:gravity="center"
+            android:padding="12dp"
+            android:inputType="text"
+            android:singleLine="true"/>
+    </FrameLayout>
+
+    <!-- Status Text -->
+    <TextView
+        android:id="@+id/tvKeyStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text=""
+        android:textSize="9sp"
+        android:textColor="#FF3B30"
+        android:minHeight="30dp"
+        android:gravity="center"
+        android:layout_marginBottom="10dp"/>
+
+    <!-- Check Button -->
+    <Button
+        android:id="@+id/btnCheckKey"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:text="Xác thực Key"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/bg_button_primary"
+        android:layout_marginBottom="10dp"/>
+
+    <!-- Cancel Button -->
+    <Button
+        android:id="@+id/btnCancelKey"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:text="Thoát ứng dụng"
+        android:textSize="10sp"
+        android:textColor="#666666"
+        android:background="@drawable/bg_button_secondary"/>
+
+    <!-- Footer -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Bản quyền © Cazy.Store"
+        android:textSize="8sp"
+        android:textColor="#999999"
+        android:layout_marginTop="20dp"/>
+
+</LinearLayout>

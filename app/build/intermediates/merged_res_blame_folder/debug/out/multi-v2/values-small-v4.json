@@ -4,7 +4,7 @@
             "outputFile": "com.cocauto.app-mergeDebugResources-30:/values-small-v4/values-small-v4.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\abinh\\.gradle\\caches\\transforms-3\\5770026167c130682055c6e792ddcbfd\\transformed\\material-1.11.0\\res\\values-small-v4\\values-small-v4.xml",
+                    "source": "C:\\Users\\abinh\\.gradle\\caches\\transforms-3\\38d56184ec25501de898e01b67607ff5\\transformed\\material-1.11.0\\res\\values-small-v4\\values-small-v4.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",

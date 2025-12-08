@@ -1,19 +1,20 @@
 // File: COCAutoBot/build.gradle
 buildscript {
-    ext.kotlin_version = "1.9.0"
+    // 1. Nâng cấp Kotlin lên 1.9.22 (để tương thích với Gradle 8.5)
+    ext.kotlin_version = "1.9.22"
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath "com.android.tools.build:gradle:8.1.0"
+        // 2. Nâng cấp AGP lên 8.2.0 (hoặc 8.3.0) cho ổn định hơn với Gradle 8.5
+        classpath "com.android.tools.build:gradle:8.2.0"
+
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
 
-// --- ĐÃ XÓA KHỐI allprojects {} TẠI ĐÂY ---
-// Lý do: Chúng ta đã khai báo repositories bên file settings.gradle rồi.
-
+// Phần dưới giữ nguyên
 task clean(type: Delete) {
     delete(rootProject.layout.buildDirectory)
 }

@@ -8,6 +8,9 @@
         android:minSdkVersion="26"
         android:targetSdkVersion="34" />
 
+    <!-- ⭐ THÊM QUYỀN INTERNET -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
@@ -19,7 +22,6 @@
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.INTERNET" />
 
     <permission
         android:name="com.cocauto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
@@ -40,7 +42,8 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:testOnly="true"
-        android:theme="@style/Theme.COCAutoBot" >
+        android:theme="@style/Theme.COCAutoBot"
+        android:usesCleartextTraffic="true" >
         <activity
             android:name="com.cocauto.MainActivity"
             android:exported="true"

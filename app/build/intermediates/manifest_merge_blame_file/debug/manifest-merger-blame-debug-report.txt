@@ -8,209 +8,215 @@
 8        android:minSdkVersion="26"
 9        android:targetSdkVersion="34" />
 10
-11    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-11-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:5:5-78
-11-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:5:22-75
-12    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-12-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:6:5-77
-12-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:6:22-74
-13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
-13-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:7:5-94
-13-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:7:22-91
-14    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-14-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:8:5-89
-14-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:8:22-86
-15    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-15-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:9:5-77
-15-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:9:22-74
-16    <uses-permission
-16-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:11:5-13:40
-17        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-17-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:11:22-78
-18        android:maxSdkVersion="32" />
-18-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:12:9-35
+11    <!-- ⭐ THÊM QUYỀN INTERNET -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:6:5-67
+12-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:6:22-64
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:7:5-79
+13-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:7:22-76
+14    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+14-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:9:5-78
+14-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:9:22-75
+15    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+15-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:10:5-77
+15-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:10:22-74
+16    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+16-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:11:5-94
+16-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:11:22-91
+17    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+17-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:12:5-89
+17-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:12:22-86
+18    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+18-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:13:5-77
+18-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:13:22-74
 19    <uses-permission
-19-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:14:5-15:38
-20        android:name="android.permission.READ_EXTERNAL_STORAGE"
-20-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:14:22-77
+19-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:15:5-17:40
+20        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+20-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:15:22-78
 21        android:maxSdkVersion="32" />
-21-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:15:9-35
-22    <uses-permission android:name="android.permission.INTERNET" />
-22-->[com.google.ai.client.generativeai:generativeai:0.9.0] C:\Users\abinh\.gradle\caches\transforms-3\5cdf37cd0eb5c7c4b5c38f0dff466148\transformed\jetified-generativeai-0.9.0\AndroidManifest.xml:22:5-67
-22-->[com.google.ai.client.generativeai:generativeai:0.9.0] C:\Users\abinh\.gradle\caches\transforms-3\5cdf37cd0eb5c7c4b5c38f0dff466148\transformed\jetified-generativeai-0.9.0\AndroidManifest.xml:22:22-64
-23
-24    <permission
-24-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\31d979b205dee59d21a56dcfb14c6291\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
-25        android:name="com.cocauto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-25-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\31d979b205dee59d21a56dcfb14c6291\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
-26        android:protectionLevel="signature" />
-26-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\31d979b205dee59d21a56dcfb14c6291\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
-27
-28    <uses-permission android:name="com.cocauto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-28-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\31d979b205dee59d21a56dcfb14c6291\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
-28-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\31d979b205dee59d21a56dcfb14c6291\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+21-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:16:9-35
+22    <uses-permission
+22-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:18:5-19:38
+23        android:name="android.permission.READ_EXTERNAL_STORAGE"
+23-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:18:22-77
+24        android:maxSdkVersion="32" />
+24-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:19:9-35
+25
+26    <permission
+26-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\49bc569e60fab80a2adb3ddf56e74042\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+27        android:name="com.cocauto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+27-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\49bc569e60fab80a2adb3ddf56e74042\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+28        android:protectionLevel="signature" />
+28-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\49bc569e60fab80a2adb3ddf56e74042\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
 29
-30    <application
-30-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:17:5-67:19
-31        android:name="com.cocauto.MyApplication"
-31-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:18:9-38
-32        android:allowBackup="false"
-32-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:19:9-36
-33        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-33-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\31d979b205dee59d21a56dcfb14c6291\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
-34        android:debuggable="true"
-35        android:extractNativeLibs="false"
-36        android:hardwareAccelerated="true"
-36-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:25:9-43
-37        android:icon="@mipmap/ic_launcher"
-37-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:20:9-43
-38        android:label="@string/app_name"
-38-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:21:9-41
-39        android:requestLegacyExternalStorage="true"
-39-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:26:9-52
-40        android:roundIcon="@mipmap/ic_launcher"
-40-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:22:9-48
-41        android:supportsRtl="true"
-41-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:23:9-35
-42        android:testOnly="true"
-43        android:theme="@style/Theme.COCAutoBot" >
-43-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:24:9-48
-44        <activity
-44-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:28:9-36:20
-45            android:name="com.cocauto.MainActivity"
-45-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:29:13-41
-46            android:exported="true"
-46-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:30:13-36
-47            android:screenOrientation="portrait" >
-47-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:31:13-49
-48            <intent-filter>
-48-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:32:13-35:29
-49                <action android:name="android.intent.action.MAIN" />
-49-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:33:17-69
-49-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:33:25-66
-50
-51                <category android:name="android.intent.category.LAUNCHER" />
-51-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:34:17-77
-51-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:34:27-74
-52            </intent-filter>
-53        </activity>
-54        <activity
-54-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:38:9-43:49
-55            android:name="com.cocauto.service.ScreenCaptureActivity"
-55-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:39:13-58
-56            android:excludeFromRecents="true"
-56-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:43:13-46
-57            android:exported="false"
-57-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:41:13-37
-58            android:taskAffinity=""
-58-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:42:13-36
-59            android:theme="@style/Theme.Transparent" />
-59-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:40:13-53
-60
-61        <service
-61-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:45:9-55:19
-62            android:name="com.cocauto.service.AutoService"
-62-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:46:13-48
-63            android:exported="true"
-63-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:48:13-36
-64            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
-64-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:47:13-79
-65            <intent-filter>
-65-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:49:13-51:29
-66                <action android:name="android.accessibilityservice.AccessibilityService" />
-66-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:50:17-92
-66-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:50:25-89
-67            </intent-filter>
-68
-69            <meta-data
-69-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:52:13-54:72
-70                android:name="android.accessibilityservice"
-70-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:53:17-60
-71                android:resource="@xml/accessibility_service_config" />
-71-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:54:17-69
-72        </service>
-73        <service
-73-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:57:9-60:40
-74            android:name="com.cocauto.service.ScreenCaptureService"
-74-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:58:13-57
-75            android:exported="false"
-75-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:60:13-37
-76            android:foregroundServiceType="mediaProjection" />
-76-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:59:13-60
-77        <service
-77-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:62:9-65:40
-78            android:name="com.cocauto.service.FloatingControlService"
-78-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:63:13-59
-79            android:exported="false"
-79-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:65:13-37
-80            android:foregroundServiceType="specialUse" />
-80-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:64:13-55
-81
-82        <provider
-82-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\ff818783ae56a580378be47fcae0dae1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-83            android:name="androidx.startup.InitializationProvider"
-83-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\ff818783ae56a580378be47fcae0dae1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
-84            android:authorities="com.cocauto.androidx-startup"
-84-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\ff818783ae56a580378be47fcae0dae1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
-85            android:exported="false" >
-85-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\ff818783ae56a580378be47fcae0dae1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
-86            <meta-data
-86-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\ff818783ae56a580378be47fcae0dae1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
-87                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-87-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\ff818783ae56a580378be47fcae0dae1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
-88                android:value="androidx.startup" />
-88-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\ff818783ae56a580378be47fcae0dae1\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+30    <uses-permission android:name="com.cocauto.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+30-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\49bc569e60fab80a2adb3ddf56e74042\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+30-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\49bc569e60fab80a2adb3ddf56e74042\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+31
+32    <application
+32-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:21:5-72:19
+33        android:name="com.cocauto.MyApplication"
+33-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:22:9-38
+34        android:allowBackup="false"
+34-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:23:9-36
+35        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+35-->[androidx.core:core:1.12.0] C:\Users\abinh\.gradle\caches\transforms-3\49bc569e60fab80a2adb3ddf56e74042\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+36        android:debuggable="true"
+37        android:extractNativeLibs="false"
+38        android:hardwareAccelerated="true"
+38-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:29:9-43
+39        android:icon="@mipmap/ic_launcher"
+39-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:24:9-43
+40        android:label="@string/app_name"
+40-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:25:9-41
+41        android:requestLegacyExternalStorage="true"
+41-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:30:9-52
+42        android:roundIcon="@mipmap/ic_launcher"
+42-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:26:9-48
+43        android:supportsRtl="true"
+43-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:27:9-35
+44        android:testOnly="true"
+45        android:theme="@style/Theme.COCAutoBot"
+45-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:28:9-48
+46        android:usesCleartextTraffic="true" >
+46-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:31:9-44
+47        <activity
+47-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:33:9-41:20
+48            android:name="com.cocauto.MainActivity"
+48-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:34:13-41
+49            android:exported="true"
+49-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:35:13-36
+50            android:screenOrientation="portrait" >
+50-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:36:13-49
+51            <intent-filter>
+51-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:37:13-40:29
+52                <action android:name="android.intent.action.MAIN" />
+52-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:38:17-69
+52-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:38:25-66
+53
+54                <category android:name="android.intent.category.LAUNCHER" />
+54-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:39:17-77
+54-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:39:27-74
+55            </intent-filter>
+56        </activity>
+57        <activity
+57-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:43:9-48:49
+58            android:name="com.cocauto.service.ScreenCaptureActivity"
+58-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:44:13-58
+59            android:excludeFromRecents="true"
+59-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:48:13-46
+60            android:exported="false"
+60-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:46:13-37
+61            android:taskAffinity=""
+61-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:47:13-36
+62            android:theme="@style/Theme.Transparent" />
+62-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:45:13-53
+63
+64        <service
+64-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:50:9-60:19
+65            android:name="com.cocauto.service.AutoService"
+65-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:51:13-48
+66            android:exported="true"
+66-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:53:13-36
+67            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+67-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:52:13-79
+68            <intent-filter>
+68-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:54:13-56:29
+69                <action android:name="android.accessibilityservice.AccessibilityService" />
+69-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:55:17-92
+69-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:55:25-89
+70            </intent-filter>
+71
+72            <meta-data
+72-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:57:13-59:72
+73                android:name="android.accessibilityservice"
+73-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:58:17-60
+74                android:resource="@xml/accessibility_service_config" />
+74-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:59:17-69
+75        </service>
+76        <service
+76-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:62:9-65:40
+77            android:name="com.cocauto.service.ScreenCaptureService"
+77-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:63:13-57
+78            android:exported="false"
+78-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:65:13-37
+79            android:foregroundServiceType="mediaProjection" />
+79-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:64:13-60
+80        <service
+80-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:67:9-70:40
+81            android:name="com.cocauto.service.FloatingControlService"
+81-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:68:13-59
+82            android:exported="false"
+82-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:70:13-37
+83            android:foregroundServiceType="specialUse" />
+83-->C:\Users\abinh\AndroidStudioProjects\COCAutoBot\app\src\main\AndroidManifest.xml:69:13-55
+84
+85        <provider
+85-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\590ef5785fbe6100a6fe4b54a17f9ced\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+86            android:name="androidx.startup.InitializationProvider"
+86-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\590ef5785fbe6100a6fe4b54a17f9ced\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+87            android:authorities="com.cocauto.androidx-startup"
+87-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\590ef5785fbe6100a6fe4b54a17f9ced\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+88            android:exported="false" >
+88-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\590ef5785fbe6100a6fe4b54a17f9ced\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
 89            <meta-data
-89-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\abinh\.gradle\caches\transforms-3\d7d0b8871f4cfe898a5fca473e94e413\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
-90                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-90-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\abinh\.gradle\caches\transforms-3\d7d0b8871f4cfe898a5fca473e94e413\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
+89-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\590ef5785fbe6100a6fe4b54a17f9ced\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+90                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+90-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\590ef5785fbe6100a6fe4b54a17f9ced\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
 91                android:value="androidx.startup" />
-91-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\abinh\.gradle\caches\transforms-3\d7d0b8871f4cfe898a5fca473e94e413\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+91-->[androidx.emoji2:emoji2:1.2.0] C:\Users\abinh\.gradle\caches\transforms-3\590ef5785fbe6100a6fe4b54a17f9ced\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
 92            <meta-data
-92-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
-93                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-93-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+92-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\abinh\.gradle\caches\transforms-3\1f33e694f1c83c37ed12ee3308440044\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
+93                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+93-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\abinh\.gradle\caches\transforms-3\1f33e694f1c83c37ed12ee3308440044\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
 94                android:value="androidx.startup" />
-94-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
-95        </provider>
-96
-97        <receiver
-97-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
-98            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-98-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
-99            android:directBootAware="false"
-99-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
-100            android:enabled="true"
-100-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
-101            android:exported="true"
-101-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
-102            android:permission="android.permission.DUMP" >
-102-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
-103            <intent-filter>
-103-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
-104                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-104-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
-104-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
-105            </intent-filter>
+94-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\abinh\.gradle\caches\transforms-3\1f33e694f1c83c37ed12ee3308440044\transformed\jetified-lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+95            <meta-data
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+96                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+97                android:value="androidx.startup" />
+97-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+98        </provider>
+99
+100        <receiver
+100-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+101            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+102            android:directBootAware="false"
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+103            android:enabled="true"
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+104            android:exported="true"
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+105            android:permission="android.permission.DUMP" >
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
 106            <intent-filter>
-106-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
-107                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
-107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+107                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
 108            </intent-filter>
 109            <intent-filter>
-109-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
-110                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
-110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+109-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+110                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
 111            </intent-filter>
 112            <intent-filter>
-112-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
-113                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
-113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\94906ac7d35a71767f8ba8562f0c86eb\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+112-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+113                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
 114            </intent-filter>
-115        </receiver>
-116    </application>
-117
-118</manifest>
+115            <intent-filter>
+115-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+116                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\abinh\.gradle\caches\transforms-3\03e17d35ddad56fc366e138f1e68c98e\transformed\jetified-profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+117            </intent-filter>
+118        </receiver>
+119    </application>
+120
+121</manifest>

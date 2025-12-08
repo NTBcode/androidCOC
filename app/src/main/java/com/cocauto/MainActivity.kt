@@ -17,6 +17,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.cocauto.auth.*
 import com.cocauto.service.AutoService
 import com.cocauto.service.FloatingControlService
 import com.cocauto.service.GeminiVisionService
@@ -33,7 +34,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnCheck: Button
     private lateinit var tvStatus: TextView
     private lateinit var btnStart: Button
-    private lateinit var btnStop: Button // Nút mới
+    private lateinit var btnStop: Button
+
+    private var isKeyValidated = false
 
     private val overlayLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         updateButtonState()
@@ -41,22 +44,139 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
 
         if (BuildConfig.DEBUG) Timber.plant(Timber.DebugTree())
+
+        // ⭐ KIỂM TRA KEY TRƯỚC KHI VÀO APP
+        checkLicenseKey()
+    }
+
+    /**
+     * Kiểm tra license key trước khi cho vào app
+     */
+    private fun checkLicenseKey() {
+        val savedKey = KeyStorage.getKey(this)
+
+        if (savedKey.isEmpty()) {
+            // Chưa có key, hiển thị dialog nhập key
+            showKeyAuthDialog()
+        } else {
+            // Đã có key, kiểm tra tính hợp lệ
+            validateSavedKey(savedKey)
+        }
+    }
+
+    /**
+     * Hiển thị dialog nhập key
+     */
+    private fun showKeyAuthDialog() {
+        val dialog = KeyAuthDialog(
+            context = this,
+            onKeyValidated = { key, expiredAt ->
+                isKeyValidated = true
+                KeyStorage.saveKey(this, key, expiredAt)
+
+                // Bắt đầu kiểm tra key định kỳ
+                KeyRefreshService.startRefreshLoop(this, key) {
+                    handleKeyExpired()
+                }
+
+                // Khởi tạo giao diện chính
+                initMainUI()
+            },
+            onCancel = {
+                // Người dùng hủy, thoát app
+                Toast.makeText(this, "Cần key để sử dụng ứng dụng!", Toast.LENGTH_LONG).show()
+                finish()
+            }
+        )
+        dialog.show()
+    }
+
+    /**
+     * Kiểm tra key đã lưu
+     */
+    private fun validateSavedKey(key: String) {
+        CoroutineScope(Dispatchers.Main).launch {
+            val result = withContext(Dispatchers.IO) {
+                KeyValidator.validateKey(this@MainActivity, key)
+            }
+
+            if (result.success) {
+                isKeyValidated = true
+
+                // Bắt đầu kiểm tra key định kỳ
+                KeyRefreshService.startRefreshLoop(this@MainActivity, key) {
+                    handleKeyExpired()
+                }
+
+                // Khởi tạo giao diện chính
+                initMainUI()
+            } else {
+                // Key không hợp lệ, xóa và yêu cầu nhập lại
+                KeyStorage.clearKey(this@MainActivity)
+
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Key không hợp lệ")
+                    .setMessage(result.message)
+                    .setCancelable(false)
+                    .setPositiveButton("Nhập lại") { _, _ ->
+                        showKeyAuthDialog()
+                    }
+                    .setNegativeButton("Thoát") { _, _ ->
+                        finish()
+                    }
+                    .show()
+            }
+        }
+    }
+
+    /**
+     * Xử lý khi key hết hạn
+     */
+    private fun handleKeyExpired() {
+        runOnUiThread {
+            // Dừng tất cả service
+            try {
+                AutoService.getInstance()?.stopBot { }
+                stopService(Intent(this, FloatingControlService::class.java))
+            } catch (e: Exception) {
+                Timber.e(e, "Error stopping services")
+            }
+
+            // Xóa key
+            KeyStorage.clearKey(this)
+
+            // Hiển thị thông báo
+            AlertDialog.Builder(this)
+                .setTitle("Key hết hạn")
+                .setMessage("Key đã hết hạn hoặc không hợp lệ. Ứng dụng sẽ đóng.")
+                .setCancelable(false)
+                .setPositiveButton("OK") { _, _ ->
+                    finish()
+                }
+                .show()
+        }
+    }
+
+    /**
+     * Khởi tạo giao diện chính sau khi key hợp lệ
+     */
+    private fun initMainUI() {
+        setContentView(R.layout.activity_main)
 
         etApiKey = findViewById(R.id.etApiKeyMain)
         btnCheck = findViewById(R.id.btnCheckApi)
         tvStatus = findViewById(R.id.tvApiStatus)
         btnStart = findViewById(R.id.btnStartApp)
-        btnStop = findViewById(R.id.btnStopService) // Ánh xạ nút mới
+        btnStop = findViewById(R.id.btnStopService)
 
         val settings = SettingsManager.loadSettings(this)
-        val savedKey = settings.apiKey
+        val savedApiKey = settings.apiKey
 
-        if (savedKey.isNotEmpty()) {
-            etApiKey.setText(savedKey)
-            checkApiKey(savedKey, isAutoCheck = true)
+        if (savedApiKey.isNotEmpty()) {
+            etApiKey.setText(savedApiKey)
+            checkApiKey(savedApiKey, isAutoCheck = true)
         }
 
         btnCheck.setOnClickListener {
@@ -74,21 +194,14 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // --- LOGIC DỪNG BOT ---
         btnStop.setOnClickListener {
-            // 1. Tắt Floating Service (Menu nổi)
             val intent = Intent(this, FloatingControlService::class.java)
             stopService(intent)
 
-            // 2. Tắt Logic Auto trong Accessibility Service (Nếu đang chạy)
-            // Lưu ý: Chúng ta không thể stopService() AccessibilityService từ đây,
-            // nhưng có thể gửi lệnh để nó dừng các biến cờ (flags).
-            // Nếu bạn có Singleton instance trong AutoService:
             try {
-                // Giả sử AutoService có phương thức tĩnh để truy cập hoặc dừng
                 AutoService.getInstance()?.stopScript()
             } catch (e: Exception) {
-                // Bỏ qua nếu chưa kết nối
+                Timber.e(e, "Error stopping AutoService")
             }
 
             Toast.makeText(this, "Đã tắt Menu & Dừng Bot!", Toast.LENGTH_SHORT).show()
@@ -97,12 +210,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (btnStart.visibility == View.VISIBLE) {
+        if (isKeyValidated && ::btnStart.isInitialized && btnStart.visibility == View.VISIBLE) {
             updateButtonState()
         }
     }
-
-    // ... (Giữ nguyên các hàm checkApiKey, checkAllPermissions, v.v...) ...
 
     private fun checkApiKey(key: String, isAutoCheck: Boolean) {
         if (!isAutoCheck) {
@@ -223,5 +334,10 @@ class MainActivity : AppCompatActivity() {
                 startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             }
             .setNegativeButton("Hủy", null).show()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        KeyRefreshService.stopRefreshLoop()
     }
 }
